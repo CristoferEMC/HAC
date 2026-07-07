@@ -155,7 +155,10 @@ class _DashboardPageState extends State<DashboardPage> {
       'Gestión de Roles',
     ];
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 16 : 32,
+        vertical: isMobile ? 16 : 24,
+      ),
       decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -168,24 +171,29 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       child: Row(
         children: [
-          if (isMobile)
+          if (isMobile) ...[
             Builder(
               builder: (ctx) => IconButton(
                 icon: const Icon(Icons.menu_rounded),
                 onPressed: () => Scaffold.of(ctx).openDrawer(),
               ),
             ),
-          Text(
-            titles[_selectedNav],
-            style: GoogleFonts.poppins(
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              color: AppTheme.textDark,
+            const SizedBox(width: 8),
+          ],
+          Expanded(
+            child: Text(
+              titles[_selectedNav],
+              style: GoogleFonts.poppins(
+                fontSize: isMobile ? 18 : 26,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.textDark,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const Spacer(),
+          const SizedBox(width: 8),
           _topBarIcon(Icons.notifications_none_rounded, AppTheme.primaryPink),
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           _topBarIcon(Icons.search_rounded, AppTheme.primaryGreen),
         ],
       ),

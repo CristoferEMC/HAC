@@ -103,46 +103,6 @@ final List<Venta> ventasSimuladas = [
     estado: 'Pendiente',
     cliente: 'Julio Iglesias',
   ),
-  Venta(
-    id: 'V-006',
-    fecha: DateTime(2026, 4, 8, 13, 0),
-    items: [CartItem(helado: catalogoHelados[0], cantidad: 2), CartItem(helado: catalogoHelados[3], cantidad: 2)],
-    total: 26.00,
-    estado: 'Completada',
-    cliente: 'Sofía Castro',
-  ),
-  Venta(
-    id: 'V-007',
-    fecha: DateTime(2026, 4, 10, 17, 30),
-    items: [CartItem(helado: catalogoHelados[1], cantidad: 3)],
-    total: 21.00,
-    estado: 'Completada',
-    cliente: 'Pedro Sánchez',
-  ),
-  Venta(
-    id: 'V-008',
-    fecha: DateTime(2026, 4, 12, 12, 0),
-    items: [CartItem(helado: catalogoHelados[4], cantidad: 2), CartItem(helado: catalogoHelados[5], cantidad: 2)],
-    total: 27.00,
-    estado: 'Cancelada',
-    cliente: 'Laura Gómez',
-  ),
-  Venta(
-    id: 'V-009',
-    fecha: DateTime.now().subtract(const Duration(hours: 3)),
-    items: [CartItem(helado: catalogoHelados[2], cantidad: 1), CartItem(helado: catalogoHelados[6], cantidad: 4)],
-    total: 29.50,
-    estado: 'Completada',
-    cliente: 'José Martínez',
-  ),
-  Venta(
-    id: 'V-010',
-    fecha: DateTime.now().subtract(const Duration(minutes: 15)),
-    items: [CartItem(helado: catalogoHelados[0], cantidad: 6)],
-    total: 36.00,
-    estado: 'Completada',
-    cliente: 'Carmen Ruiz',
-  ),
 ];
 
 final List<IndicadorData> indicadores = [

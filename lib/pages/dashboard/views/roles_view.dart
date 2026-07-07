@@ -394,18 +394,18 @@ class _RolesViewState extends State<RolesView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final isNarrow = constraints.maxWidth < 650;
+            final headerText = Text(
               'Gestión de Roles y Usuarios (${usuariosSimulados.length} Registrados)',
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.textDark,
               ),
-            ),
-            const Spacer(),
-            ElevatedButton.icon(
+            );
+            final addButton = ElevatedButton.icon(
               onPressed: _mostrarModalAgregarUsuario,
               icon: const Icon(Icons.person_add_alt_1_rounded, color: Colors.white),
               label: Text(
@@ -418,8 +418,27 @@ class _RolesViewState extends State<RolesView> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 elevation: 2,
               ),
-            ),
-          ],
+            );
+
+            if (isNarrow) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  headerText,
+                  const SizedBox(height: 16),
+                  addButton,
+                ],
+              );
+            } else {
+              return Row(
+                children: [
+                  Expanded(child: headerText),
+                  const SizedBox(width: 16),
+                  addButton,
+                ],
+              );
+            }
+          },
         ),
         const SizedBox(height: 24),
         Container(
@@ -436,11 +455,13 @@ class _RolesViewState extends State<RolesView> {
               ),
             ],
           ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: MediaQuery.of(context).size.width - 360),
-              child: DataTable(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
                 headingRowColor: WidgetStateProperty.all(const Color(0xFFF9FAFC)),
                 headingTextStyle: GoogleFonts.poppins(
                   fontWeight: FontWeight.w700,
@@ -498,8 +519,10 @@ class _RolesViewState extends State<RolesView> {
                     .toList(),
               ),
             ),
-          ),
-        ),
+          );
+        },
+      ),
+    ),
       ],
     );
   }

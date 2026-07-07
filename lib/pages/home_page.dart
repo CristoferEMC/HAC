@@ -103,7 +103,7 @@ class _HomePageState extends State<HomePage>
               SliverToBoxAdapter(child: _buildAboutSection(isMobile)),
               SliverToBoxAdapter(child: _buildTestimonialsSection(isMobile)),
               SliverToBoxAdapter(child: _buildContactSection(isMobile)),
-              SliverToBoxAdapter(child: _buildFooter()),
+              SliverToBoxAdapter(child: _buildFooter(isMobile)),
             ],
           ),
           if (_showCart) _buildCartOverlay(isMobile),
@@ -260,6 +260,7 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _mobileMenu() {
+    final user = Supabase.instance.client.auth.currentUser;
     return PopupMenuButton<String>(
       icon: const Icon(Icons.menu_rounded, color: AppTheme.textDark),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -273,6 +274,7 @@ class _HomePageState extends State<HomePage>
         if (v == 'catalogo') _scrollTo(_catalogKey);
         if (v == 'nosotros') _scrollTo(_aboutKey);
         if (v == 'contacto') _scrollTo(_contactKey);
+        if (v == 'login') Navigator.pushNamed(context, '/login');
         if (v == 'dashboard') widget.onGoToDashboard();
       },
       itemBuilder: (_) => [
@@ -280,7 +282,10 @@ class _HomePageState extends State<HomePage>
         const PopupMenuItem(value: 'catalogo', child: Text('Catálogo')),
         const PopupMenuItem(value: 'nosotros', child: Text('Nosotros')),
         const PopupMenuItem(value: 'contacto', child: Text('Contacto')),
-        const PopupMenuItem(value: 'dashboard', child: Text('Dashboard')),
+        if (user == null)
+          const PopupMenuItem(value: 'login', child: Text('Iniciar Sesión'))
+        else
+          const PopupMenuItem(value: 'dashboard', child: Text('Dashboard')),
       ],
     );
   }
@@ -837,29 +842,50 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-  Widget _buildFooter() {
+  Widget _buildFooter(bool isMobile) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 80),
-      color: Colors.black,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Image.asset('assets/logo_chilcanito.png', height: 40),
-              const SizedBox(width: 12),
-              const Text(
-                '© 2026 Chilcanito Artesanal',
-                style: TextStyle(color: Colors.white38, fontSize: 14),
-              ),
-            ],
-          ),
-          const Text(
-            'Hecho con ❤️ en Perú',
-            style: TextStyle(color: Colors.white38, fontSize: 14),
-          ),
-        ],
+      padding: EdgeInsets.symmetric(
+        vertical: 40,
+        horizontal: isMobile ? 24 : 80,
       ),
+      color: Colors.black,
+      child: isMobile
+          ? Column(
+              children: [
+                Image.asset('assets/logo_chilcanito.png', height: 40),
+                const SizedBox(height: 16),
+                const Text(
+                  '© 2026 Chilcanito Artesanal',
+                  style: TextStyle(color: Colors.white38, fontSize: 14),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Hecho con ❤️ en Perú',
+                  style: TextStyle(color: Colors.white38, fontSize: 14),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            )
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Image.asset('assets/logo_chilcanito.png', height: 40),
+                    const SizedBox(width: 12),
+                    const Text(
+                      '© 2026 Chilcanito Artesanal',
+                      style: TextStyle(color: Colors.white38, fontSize: 14),
+                    ),
+                  ],
+                ),
+                const Text(
+                  'Hecho con ❤️ en Perú',
+                  style: TextStyle(color: Colors.white38, fontSize: 14),
+                ),
+              ],
+            ),
     );
   }
 

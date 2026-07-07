@@ -382,18 +382,18 @@ class _CatalogoViewState extends State<CatalogoView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final isNarrow = constraints.maxWidth < 500;
+            final headerText = Text(
               '${catalogoHelados.length} Sabores Activos',
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.textDark,
               ),
-            ),
-            const Spacer(),
-            ElevatedButton.icon(
+            );
+            final addButton = ElevatedButton.icon(
               onPressed: _mostrarModalAgregarSabor,
               icon: const Icon(Icons.add_rounded, color: Colors.white),
               label: Text(
@@ -406,8 +406,27 @@ class _CatalogoViewState extends State<CatalogoView> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 elevation: 2,
               ),
-            ),
-          ],
+            );
+
+            if (isNarrow) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  headerText,
+                  const SizedBox(height: 16),
+                  addButton,
+                ],
+              );
+            } else {
+              return Row(
+                children: [
+                  Expanded(child: headerText),
+                  const SizedBox(width: 16),
+                  addButton,
+                ],
+              );
+            }
+          },
         ),
         const SizedBox(height: 24),
         Container(
@@ -424,11 +443,13 @@ class _CatalogoViewState extends State<CatalogoView> {
               ),
             ],
           ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: MediaQuery.of(context).size.width - 360),
-              child: DataTable(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
                 headingRowColor: WidgetStateProperty.all(const Color(0xFFF9FAFC)),
                 headingTextStyle: GoogleFonts.poppins(
                   fontWeight: FontWeight.w700,
@@ -454,41 +475,48 @@ class _CatalogoViewState extends State<CatalogoView> {
                       (h) => DataRow(
                         cells: [
                           DataCell(
-                            Row(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.asset(
-                                    h.imagen,
-                                    width: 44,
-                                    height: 44,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Container(
-                                        width: 44,
-                                        height: 44,
-                                        color: Colors.pink[50],
-                                        child: const Icon(Icons.icecream_outlined, color: AppTheme.primaryPink),
-                                      );
-                                    },
+                            SizedBox(
+                              width: 220,
+                              child: Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Image.asset(
+                                      h.imagen,
+                                      width: 44,
+                                      height: 44,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Container(
+                                          width: 44,
+                                          height: 44,
+                                          color: Colors.pink[50],
+                                          child: const Icon(Icons.icecream_outlined, color: AppTheme.primaryPink),
+                                        );
+                                      },
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 12),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      h.nombre,
-                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          h.nombre,
+                                          style: const TextStyle(fontWeight: FontWeight.bold),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          h.id.toUpperCase(),
+                                          style: TextStyle(color: Colors.grey[400], fontSize: 10),
+                                        ),
+                                      ],
                                     ),
-                                    Text(
-                                      h.id.toUpperCase(),
-                                      style: TextStyle(color: Colors.grey[400], fontSize: 10),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                           DataCell(
@@ -519,53 +547,62 @@ class _CatalogoViewState extends State<CatalogoView> {
                           DataCell(Text('S/ ${h.precio.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
                           DataCell(Text('${h.stock} Unidades')),
                           DataCell(
-                            Row(
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: h.stock > 10
-                                        ? AppTheme.primaryGreen
-                                        : h.stock > 0
-                                            ? Colors.orange
-                                            : AppTheme.error,
+                            SizedBox(
+                              width: 130,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: h.stock > 10
+                                          ? AppTheme.primaryGreen
+                                          : h.stock > 0
+                                              ? Colors.orange
+                                              : AppTheme.error,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  h.stock > 10
-                                      ? 'Disponible'
-                                      : h.stock > 0
-                                          ? 'Stock Crítico'
-                                          : 'Agotado',
-                                  style: TextStyle(
-                                    color: h.stock > 10
-                                        ? AppTheme.primaryGreen
-                                        : h.stock > 0
-                                            ? Colors.orange[800]
-                                            : AppTheme.error,
-                                    fontWeight: FontWeight.w700,
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      h.stock > 10
+                                          ? 'Disponible'
+                                          : h.stock > 0
+                                              ? 'Stock Crítico'
+                                              : 'Agotado',
+                                      style: TextStyle(
+                                        color: h.stock > 10
+                                            ? AppTheme.primaryGreen
+                                            : h.stock > 0
+                                                ? Colors.orange[800]
+                                                : AppTheme.error,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                           DataCell(
-                            Row(
-                              children: [
-                                IconButton(
-                                  icon: const Icon(Icons.edit_rounded, color: Colors.blue),
-                                  tooltip: 'Editar sabor',
-                                  onPressed: () => _mostrarModalEditarSabor(h),
-                                ),
-                                IconButton(
-                                  icon: const Icon(Icons.delete_rounded, color: AppTheme.error),
-                                  tooltip: 'Eliminar sabor',
-                                  onPressed: () => _eliminarSabor(h),
-                                ),
-                              ],
+                            SizedBox(
+                              width: 100,
+                              child: Row(
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(Icons.edit_rounded, color: Colors.blue),
+                                    tooltip: 'Editar sabor',
+                                    onPressed: () => _mostrarModalEditarSabor(h),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(Icons.delete_rounded, color: AppTheme.error),
+                                    tooltip: 'Eliminar sabor',
+                                    onPressed: () => _eliminarSabor(h),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -574,8 +611,10 @@ class _CatalogoViewState extends State<CatalogoView> {
                     .toList(),
               ),
             ),
-          ),
-        ),
+          );
+        },
+      ),
+    ),
       ],
     );
   }

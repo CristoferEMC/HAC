@@ -193,7 +193,13 @@ class _VentasViewState extends State<VentasView> {
                       ? null
                       : () {
                           if (formKey.currentState!.validate()) {
-                            final ticketNo = 'V-${(ventasSimuladas.length + 1).toString().padLeft(3, '0')}';
+                            // Calculate next ticket number based on existing IDs
+                            final nextNum = ventasSimuladas.fold<int>(0, (max, v) {
+                              final numStr = v.id.replaceAll(RegExp(r'[^0-9]'), '');
+                              final num = int.tryParse(numStr) ?? 0;
+                              return num > max ? num : max;
+                            }) + 1;
+                            final ticketNo = 'V-${nextNum.toString().padLeft(3, '0')}';
                             final nuevaVenta = Venta(
                               id: ticketNo,
                               fecha: DateTime.now(),
@@ -204,8 +210,8 @@ class _VentasViewState extends State<VentasView> {
                             );
 
                             setState(() {
-                              // Insert at the beginning of the list for "Recent Activity" to show it first
-                              ventasSimuladas.insert(0, nuevaVenta);
+                              // Add to end; display order is handled by sorting in build()
+                              ventasSimuladas.add(nuevaVenta);
                               
                               // Decrement inventory stock
                               for (var item in itemsDeVenta) {
@@ -412,7 +418,8 @@ class _VentasViewState extends State<VentasView> {
   Widget build(BuildContext context) {
     final filteredVentas = ventasSimuladas
         .where((v) => _ventasFilter == 'Todos' || v.estado == _ventasFilter)
-        .toList();
+        .toList()
+      ..sort((a, b) => b.fecha.compareTo(a.fecha)); // Más reciente primero
 
     return Container(
       padding: const EdgeInsets.all(32),
@@ -431,27 +438,33 @@ class _VentasViewState extends State<VentasView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 8,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryPink,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Historial de Ventas',
-                style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.textDark,
-                ),
-              ),
-              const Spacer(),
-              ElevatedButton.icon(
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isNarrow = constraints.maxWidth < 600;
+              final headerRow = Row(
+                children: [
+                  Container(
+                    width: 8,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: AppTheme.primaryPink,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Historial de Ventas',
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.textDark,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+              final registerButton = ElevatedButton.icon(
                 onPressed: _mostrarModalRegistrarVenta,
                 icon: const Icon(Icons.add_shopping_cart_rounded, color: Colors.white),
                 label: Text(
@@ -464,8 +477,27 @@ class _VentasViewState extends State<VentasView> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   elevation: 2,
                 ),
-              ),
-            ],
+              );
+
+              if (isNarrow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    headerRow,
+                    const SizedBox(height: 16),
+                    registerButton,
+                  ],
+                );
+              } else {
+                return Row(
+                  children: [
+                    Expanded(child: headerRow),
+                    const SizedBox(width: 16),
+                    registerButton,
+                  ],
+                );
+              }
+            },
           ),
           const SizedBox(height: 32),
           Row(
