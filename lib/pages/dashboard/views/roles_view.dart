@@ -365,7 +365,7 @@ class _RolesViewState extends State<RolesView> {
       case 'administrador':
         color = AppTheme.primaryPink;
         break;
-      case 'vendedor':
+      case 'vendedor' :
         color = AppTheme.primaryGreen;
         break;
       default:
@@ -453,12 +453,12 @@ class _RolesViewState extends State<RolesView> {
                   color: AppTheme.textDark,
                 ),
                 columns: const [
-                  DataColumn(label: Text('USUARIO')),
-                  DataColumn(label: Text('DNI')),
-                  DataColumn(label: Text('CELULAR')),
-                  DataColumn(label: Text('CORREO')),
-                  DataColumn(label: Text('ROL')),
-                  DataColumn(label: Text('ACCIONES')),
+                  DataColumn(label: Text('USUARIO', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
+                  DataColumn(label: Text('DNI', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
+                  DataColumn(label: Text('CELULAR', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
+                  DataColumn(label: Text('CORREO', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
+                  DataColumn(label: Text('ROL', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
+                  DataColumn(label: Text('ACCIONES', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))),
                 ],
                 rows: usuariosSimulados
                     .map(
@@ -469,14 +469,14 @@ class _RolesViewState extends State<RolesView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text('${u.nombres} ${u.apellidos}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                                Text(u.id.toUpperCase(), style: TextStyle(color: Colors.grey[400], fontSize: 10)),
+                                Text('${u.nombres} ${u.apellidos}', style: const TextStyle( fontSize: 16)),
+                                Text(u.id.toUpperCase(), style: TextStyle(color: Colors.grey[400], fontSize: 16)),
                               ],
                             ),
                           ),
-                          DataCell(Text(u.dni)),
-                          DataCell(Text(u.celular)),
-                          DataCell(Text(u.email)),
+                          DataCell(Text(u.dni, style: const TextStyle(fontSize: 14))),
+                          DataCell(Text(u.celular, style: const TextStyle(fontSize: 14))),
+                          DataCell(Text(u.email, style: const TextStyle(fontSize: 14))),
                           DataCell(_roleChip(u.rol)),
                           DataCell(
                             Row(

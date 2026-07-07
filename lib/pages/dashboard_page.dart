@@ -48,7 +48,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildSidebar(bool isMobile) {
     final items = [
-      {'icon': Icons.grid_view_rounded, 'label': 'Resumen'},
+      {'icon': Icons.grid_view_rounded, 'label': 'Resumen', },
       {'icon': Icons.receipt_long_rounded, 'label': 'Ventas'},
       {'icon': Icons.icecream_rounded, 'label': 'Catálogo'},
       {'icon': Icons.people_rounded, 'label': 'Roles'},
@@ -80,8 +80,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   child: Text(
                     'CHILCANITO',
                     style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontSize: 16,
+                      color: AppTheme.primaryPink,
+                      fontSize: 18,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1.5,
                     ),
@@ -107,12 +107,12 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                   leading: Icon(
                     items[i]['icon'] as IconData,
-                    color: sel ? AppTheme.primaryPink : Colors.white38,
+                    color: sel ? AppTheme.primaryPink : Colors.grey,
                   ),
                   title: Text(
                     items[i]['label'] as String,
                     style: TextStyle(
-                      color: sel ? Colors.white : Colors.white38,
+                      color: sel ? AppTheme.primaryPink : Colors.grey,
                       fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ),
@@ -134,7 +134,7 @@ class _DashboardPageState extends State<DashboardPage> {
               icon: const Icon(Icons.logout_rounded, size: 18),
               label: const Text('Salir al sitio'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white10,
+                backgroundColor: AppTheme.primaryPink,
                 foregroundColor: Colors.white,
                 minimumSize: const Size(double.infinity, 56),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

@@ -6,7 +6,7 @@ class AppTheme {
   static const Color primaryGreen = Color(0xFF00C853);
   static const Color darkBg = Color(0xFF1A1A2E);
   static const Color darkCard = Color(0xFF16213E);
-  static const Color darkSurface = Color(0xFF0F3460);
+  static const Color darkSurface = Color(0xFFFFFFFF);
   static const Color accent = Color(0xFFFF6B9D);
   static const Color lightBg = Color(0xFFFDF7F9);
   static const Color lightCard = Colors.white;

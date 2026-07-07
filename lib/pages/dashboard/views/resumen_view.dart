@@ -181,6 +181,24 @@ class ResumenView extends StatelessWidget {
           ? const Center(child: Text('No hay helados para graficar'))
           : BarChart(
               BarChartData(
+                barTouchData: BarTouchData(
+                  touchTooltipData: BarTouchTooltipData(
+                    // Aquí cambias el color de fondo del cuadro (puedes usar Colors o AppTheme)
+                    getTooltipColor: (group) => AppTheme.primaryPink.withOpacity(0.9),
+                    tooltipPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    tooltipMargin: 8,
+                    getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                      return BarTooltipItem(
+                        rod.toY.round().toString(),
+                        const TextStyle(
+                          color: Colors.white, // Color del texto dentro del tooltip
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      );
+                    },
+                  ),
+                ),
                 maxY: allZero ? 20 : (flavorSales.values.reduce((a, b) => a > b ? a : b).toDouble() + 5).clamp(10, 9999).toDouble(),
                 barGroups: List.generate(
                   catalogoHelados.length,
@@ -196,7 +214,7 @@ class ResumenView extends StatelessWidget {
                         BarChartRodData(
                           toY: value,
                           color: AppTheme.primaryPink,
-                          width: 20,
+                          width: 30,
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
                         ),
                       ],
@@ -220,7 +238,7 @@ class ResumenView extends StatelessWidget {
                           child: Text(
                             label,
                             style: const TextStyle(
-                              fontSize: 9,
+                              fontSize: 10,
                               fontWeight: FontWeight.w700,
                               color: Colors.grey,
                             ),
